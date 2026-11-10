@@ -1,0 +1,31 @@
+ticker,sector
+AAPL,Tecnología
+MSFT,Tecnología
+NVDA,Tecnología
+GOOGL,Tecnología
+ORCL,Tecnología
+JPM,Finanzas
+BAC,Finanzas
+GS,Finanzas
+MS,Finanzas
+WFC,Finanzas
+XOM,Energía
+CVX,Energía
+COP,Energía
+SLB,Energía
+EOG,Energía
+JNJ,Salud
+PFE,Salud
+MRK,Salud
+UNH,Salud
+ABT,Salud
+PG,Consumo básico
+KO,Consumo básico
+PEP,Consumo básico
+WMT,Consumo básico
+COST,Consumo básico
+NEE,Utilities
+DUK,Utilities
+SO,Utilities
+D,Utilities
+AEP,Utilities

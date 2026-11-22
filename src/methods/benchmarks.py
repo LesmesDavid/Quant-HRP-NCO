@@ -1,6 +1,8 @@
 # Responsable: A (equal_weights, inverse_variance_weights) y B (min_variance_weights, min_variance_lw_weights)
 """Carteras de referencia con las que se comparan HRP y NCO."""
 import pandas as pd
+from src.methods.nco import opt_port
+from sklearn.covariance import LedoitWolf
 
 
 # Responsable: A
@@ -51,7 +53,13 @@ def min_variance_weights(returns: pd.DataFrame) -> pd.Series:
     pd.Series
         Pesos indexados por ticker que suman 1.
     """
-    raise NotImplementedError
+    cov = returns.cov()
+    cov = cov.to_numpy()
+    w = opt_port(cov)
+    index = returns.columns
+    weights = pd.Series(w,index=index)
+
+    return weights
 
 
 # Responsable: B
@@ -68,4 +76,9 @@ def min_variance_lw_weights(returns: pd.DataFrame) -> pd.Series:
     pd.Series
         Pesos indexados por ticker que suman 1.
     """
-    raise NotImplementedError
+
+    cov_lw = LedoitWolf().fit(returns).covariance_
+    w = opt_port(cov_lw)
+    index = returns.columns
+    weights = pd.Series(w,index=index)
+    return weights

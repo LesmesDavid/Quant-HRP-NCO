@@ -104,4 +104,3 @@ git checkout -b pol/nco
 # ... trabajar, commits ...
 git push -u origin pol/nco          # y abrir el Pull Request en GitHub
 ```
-# Datathon-UPC-2026

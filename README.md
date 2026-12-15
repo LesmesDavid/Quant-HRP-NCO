@@ -25,7 +25,7 @@ Además, se comparan los clusters obtenidos con los sectores reales (`data/secto
 
 | Persona | Quién | Tareas | Archivos |
 |---|---|---|---|
-| A | David (`davoxneox`) | HRP, equal weight, inverse-variance, backtest rolling | `src/methods/hrp.py`, `equal_weights` e `inverse_variance_weights` en `src/methods/benchmarks.py`, `src/evaluation/backtest.py` |
+| A | David (`LesmesDavid`) | HRP, equal weight, inverse-variance, backtest rolling | `src/methods/hrp.py`, `equal_weights` e `inverse_variance_weights` en `src/methods/benchmarks.py`, `src/evaluation/backtest.py` |
 | B | Pol (`PolGuichon`) | NCO, Markowitz (muestral y Ledoit-Wolf), simulación Monte Carlo | `src/methods/nco.py`, `min_variance_weights` y `min_variance_lw_weights` en `src/methods/benchmarks.py`, `src/evaluation/simulation.py` |
 
 `src/evaluation/metrics.py` y `src/data.py` son compartidos. Cada archivo indica su responsable en la primera línea (`# Responsable: A` / `# Responsable: B`).

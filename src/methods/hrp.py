@@ -87,6 +87,22 @@ def _recursive_bisection(sorted_cov_matrix: pd.DataFrame, items: list[str] | Non
 def hrp_weights(returns: pd.DataFrame) -> pd.Series:
     """
     Compute Hierarchical Risk Parity weights from a returns DataFrame.
+
+    Pesos de Hierarchical Risk Parity.
+    
+    Pasos previstos: clustering jerárquico sobre la distancia de correlación,
+    cuasi-diagonalización de la covarianza y bisección recursiva.
+
+    Parameters
+    ----------
+    returns : pd.DataFrame
+        Ventana de retornos logarítmicos diarios (filas = fechas, columnas = tickers).
+
+    Returns
+    -------
+    pd.Series
+        Pesos indexados por ticker que suman 1.
+
     """
 
     clean_returns = returns.dropna()

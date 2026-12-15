@@ -7,7 +7,12 @@ from sklearn.covariance import LedoitWolf
 
 # Responsable: A
 def equal_weights(returns: pd.DataFrame) -> pd.Series:
-    """Cartera equiponderada: w_i = 1/N.
+    """
+    
+    Mismo valor a todos los activos
+
+    Cartera equiponderada: w_i = 1/N.
+
 
     Parameters
     ----------
@@ -19,12 +24,19 @@ def equal_weights(returns: pd.DataFrame) -> pd.Series:
     pd.Series
         Pesos indexados por ticker que suman 1.
     """
-    raise NotImplementedError
-
+    n_assets = len(returns.columns)
+    if n_assets == 0:
+        return pd.Series(dtype=float)
+    return pd.Series(1.0 / n_assets, index=returns.columns, dtype=float)
 
 # Responsable: A
 def inverse_variance_weights(returns: pd.DataFrame) -> pd.Series:
-    """Cartera de varianza inversa: w_i proporcional a 1/sigma_i^2.
+    """
+    
+    Asigna más valor a los menos volatiles y menos a los más volatiles.
+    No tiene en cuenta la relación entre activos
+
+    Cartera de varianza inversa: w_i proporcional a 1/sigma_i^2.
 
     Parameters
     ----------
@@ -36,7 +48,11 @@ def inverse_variance_weights(returns: pd.DataFrame) -> pd.Series:
     pd.Series
         Pesos indexados por ticker que suman 1.
     """
-    raise NotImplementedError
+    clean_returns = returns.dropna()
+    variances = clean_returns.var() * 252
+    inv_var = 1.0 / variances.replace(0.0, pd.NA)
+    weights = inv_var / inv_var.sum()
+    return weights.reindex(returns.columns).astype(float)
 
 
 # Responsable: B
